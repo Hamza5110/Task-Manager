@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8"/>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <title>Task Manager</title>
+</head>
+<body>
+
+    <div class="main-container">
+        <div id="main">
+        <p>Tilte: <input id="title" type="text" placeholder="Please enter your task title"></p>
+        <p>Description: <input id="description" type="text" placeholder="Please enter your task escription"></p>
+        <p>Due Date: <input id="due-date" type="date" placeholder="Select Date"></p>
+        <p>Status: <select id="workStatus">
+            <option value="Pending">Pending</option>
+            <option value="Done">Done</option>
+            <option value="Fail">Failed</option>
+        </select></p>
+        <button id="submit">Submit</button>
+    </div>
+
+    <div>
+        <p>Task Statistic</p>
+        <p>
+            Done: <b id="completedTask"></b>
+        </p>
+        <p>
+            Pending: <b id="pendingTask"></b>
+        </p>
+        <p>
+            Fail: <b id="failTask"></b>
+        </p>
+    </div>
+
+    <p>Search: <input id="search" type="text"></p>
+
+    <p>Filter Status: <select id="filterStatus">
+            <option value="All" selected>All</option>
+            <option value="Pending">Pending</option>
+            <option value="Done">Done</option>
+            <option value="Fail">Failed</option>
+            <option value="Oldest">Oldest</option>
+            <option value="Newest">Newest</option>
+        </select></p>
+
+    <p id="showTask"></p>
+
+        <p>Limit: <input type="number" id="taskLimit" value="3" min="1" max="150"></p>
+<button id="fetch" onclick="fetchTask()">Fetch Data</button>
+    <p>Select: <select id="onlineSort">
+        <option value="asc">Ascending</option>
+        <option value="des">Descending</option>
+    </select></p>
+<div id="showFetchTask"></div>
+    </div>
+
+    <div id="myPlot" style="width:100%;max-width:700px"></div>
+
+
+
+
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>
+
+
+
+
